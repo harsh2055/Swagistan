@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWAGISTAN — Swag Ka Naya Pincode</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --beige:#F5F0E8;--ivory:#FAF7F2;--matte:#0D0D0D;--grey:#9A9A8E;
+  --silver:#C8C5BE;--purple:#5B2D8E;--purple-l:#7B4DB8;
+  --warm:#F2EDE3;--dark-card:#141414;--border:rgba(255,255,255,0.08);
+}
+body{background:var(--matte);color:var(--warm);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+#cur{position:fixed;width:12px;height:12px;background:var(--beige);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(245,240,232,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+
+#loader{position:fixed;inset:0;background:var(--matte);z-index:9000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .8s,visibility .8s}
+#loader.gone{opacity:0;visibility:hidden}
+#lb{font-family:'Bebas Neue',cursive;font-size:clamp(60px,10vw,120px);color:var(--beige);letter-spacing:.15em;animation:lp 1.2s ease infinite alternate}
+#lbar{width:200px;height:1px;background:rgba(245,240,232,.1);overflow:hidden}
+#lbar::after{content:'';display:block;height:1px;background:var(--beige);animation:lb 2s ease forwards}
+@keyframes lp{from{opacity:.3}to{opacity:1}}
+@keyframes lb{from{width:0}to{width:100%}}
+
+.ann{background:var(--beige);color:var(--matte);text-align:center;padding:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;position:relative;z-index:101}
+
+nav{position:fixed;top:32px;left:0;right:0;z-index:100;padding:0 48px;display:flex;align-items:center;justify-content:space-between;transition:top .4s,background .4s,padding .4s,backdrop-filter .4s}
+nav.sc{top:0;background:rgba(13,13,13,.96);backdrop-filter:blur(20px);padding:16px 48px}
+.n-logo{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:.2em;color:var(--beige);text-decoration:none}
+.n-links{display:flex;gap:36px;list-style:none}
+.n-links a{color:var(--silver);text-decoration:none;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;transition:color .3s}
+.n-links a:hover{color:var(--beige)}
+.n-icons{display:flex;gap:20px;align-items:center}
+.n-icons span{cursor:pointer;color:var(--silver);font-size:18px;transition:color .3s}
+.n-icons span:hover{color:var(--beige)}
+.cart-wrap{position:relative;cursor:pointer}
+.cbadge{position:absolute;top:-8px;right:-8px;background:var(--beige);color:var(--matte);border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.hero{height:100vh;display:flex;position:relative;overflow:hidden}
+.hero-l{flex:1.2;position:relative;overflow:hidden}
+.hero-img{position:absolute;inset:0;transition:transform 8s ease}
+.hero-img img{object-position:top center}
+.hero-img.loaded{transform:scale(1.05)}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 60%,transparent 100%)}
+.hero-big{position:absolute;left:-8px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',cursive;font-size:clamp(90px,14vw,180px);color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.12);line-height:.85;letter-spacing:-.02em;z-index:2;pointer-events:none;animation:hrev 1.5s ease forwards 2.2s;opacity:0}
+.hero-txt{position:absolute;bottom:64px;left:48px;z-index:5;animation:sup 1s ease forwards 2.4s;opacity:0;transform:translateY(30px)}
+.h-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.6);margin-bottom:12px}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,48px);font-weight:900;line-height:1.1;color:var(--beige);margin-bottom:28px}
+.h-title em{font-style:italic;color:var(--silver)}
+.hero-r{width:360px;display:flex;flex-direction:column;gap:4px;padding-top:90px;animation:fi 1s ease forwards 2.6s;opacity:0}
+.hc{flex:1;position:relative;overflow:hidden;cursor:pointer}
+.hc img{position:absolute;inset:0;transition:transform .7s ease}
+.hc:hover img{transform:scale(1.07)}
+.hc-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 60%)}
+.hc-cnt{position:absolute;bottom:24px;left:24px;right:24px;z-index:2}
+.hc-tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.6);margin-bottom:6px}
+.hc-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--beige);margin-bottom:10px}
+.hc-cta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:8px}
+.hc-cta::after{content:'→';transition:transform .3s}
+.hc:hover .hc-cta::after{transform:translateX(6px)}
+
+.sc-ind{position:absolute;bottom:32px;right:48px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fi 1s ease forwards 3s;opacity:0}
+.sc-ind span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);writing-mode:vertical-rl}
+.sc-line{width:1px;height:60px;background:rgba(255,255,255,.1);overflow:hidden}
+.sc-line::after{content:'';display:block;width:1px;height:100%;background:var(--beige);animation:sa 1.5s ease infinite}
+@keyframes sa{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
+
+.btn-p{display:inline-flex;align-items:center;gap:12px;background:var(--beige);color:var(--matte);padding:14px 32px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:gap .3s,background .3s;font-family:'DM Sans',sans-serif}
+.btn-p:hover{background:var(--ivory);gap:20px}
+.btn-s{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--beige);padding:13px 28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid rgba(245,240,232,.3);cursor:pointer;transition:gap .3s,border-color .3s,background .3s;font-family:'DM Sans',sans-serif}
+.btn-s:hover{border-color:var(--beige);background:rgba(245,240,232,.04);gap:18px}
+
+.sec-hd{text-align:center;margin-bottom:60px}
+.sec-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,60px);font-weight:900;color:var(--beige);line-height:1.05}
+.sec-title em{font-style:italic}
+
+/* COLLECTION */
+.coll{padding:120px 48px}
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cc{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:2/3}
+.cc img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.cc:hover img{transform:scale(1.08)}
+.cc-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.05));transition:background .4s}
+.cc:hover .cc-over{background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.1))}
+.cc-bar{position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .5s ease;z-index:3}
+.cc:hover .cc-bar{transform:scaleX(1)}
+.cc-b1{background:linear-gradient(90deg,var(--beige),transparent)}
+.cc-b2{background:linear-gradient(90deg,var(--purple-l),transparent)}
+.cc-b3{background:linear-gradient(90deg,var(--silver),transparent)}
+.cc-num{font-family:'Bebas Neue',cursive;font-size:80px;color:rgba(245,240,232,.07);position:absolute;top:16px;right:16px;line-height:1;z-index:2}
+.cc-cnt{position:absolute;bottom:32px;left:28px;right:28px;z-index:2}
+.cc-lbl{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.55);margin-bottom:8px}
+.cc-name{font-family:'Playfair Display',serif;font-size:clamp(18px,2.2vw,28px);font-weight:700;color:var(--beige);margin-bottom:14px;line-height:1.2}
+.cc-cta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:8px}
+.cc-cta::after{content:'→';transition:transform .3s}
+.cc:hover .cc-cta::after{transform:translateX(8px)}
+
+/* CLASSICS */
+.classics{padding:120px 48px;background:var(--ivory)}
+.classics .sec-title{color:var(--matte)}
+.classics .sec-tag{color:#888}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:var(--beige);cursor:pointer;transition:transform .4s}
+.pc:hover{transform:translateY(-10px)}
+.pc-img{aspect-ratio:3/4;position:relative;overflow:hidden}
+.pc-img img{transition:transform .6s ease}
+.pc:hover .pc-img img{transform:scale(1.06)}
+.pc-ov{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .4s;display:flex;align-items:center;justify-content:center}
+.pc:hover .pc-ov{background:rgba(0,0,0,.25)}
+.pc-act{background:var(--ivory);color:var(--matte);padding:10px 16px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;font-family:'DM Sans',sans-serif}
+.pc:hover .pc-act{opacity:1;transform:translateY(0)}
+.pc-info{padding:16px 18px 20px}
+.pc-cat{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#999;margin-bottom:5px}
+.pc-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--matte);margin-bottom:8px}
+.pc-price{font-size:14px;font-weight:600;color:var(--matte);display:flex;align-items:center;justify-content:space-between}
+.pc-w{cursor:pointer;color:#bbb;font-size:17px;transition:color .3s;background:none;border:none;font-size:18px}
+.pc-w.on,.pc-w:hover{color:#e44}
+
+/* BANNER */
+.banner{position:relative;padding:200px 48px;overflow:hidden;text-align:center}
+.banner-img{position:absolute;inset:0}
+.banner-img img{object-position:center 30%}
+.banner-dim{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.banner-txt{position:relative;z-index:2}
+.b-lbl{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.5);margin-bottom:20px}
+.b-title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,76px);font-weight:900;color:var(--beige);line-height:1.1;margin-bottom:28px}
+.b-title em{font-style:italic;color:var(--silver)}
+.b-line{width:60px;height:1px;background:rgba(245,240,232,.3);margin:0 auto 28px}
+
+/* DROP */
+.drop{padding:120px 0 120px 48px;overflow:hidden}
+.drop-hd{padding-right:48px;margin-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between}
+.drop-hint{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey)}
+.drop-hint::after{content:' ⟶';color:var(--beige)}
+.drop-track{display:flex;gap:18px;overflow-x:auto;padding-right:48px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.drop-track::-webkit-scrollbar{display:none}
+.dc{flex:0 0 270px;scroll-snap-align:start;background:var(--dark-card);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .3s}
+.dc:hover{border-color:rgba(245,240,232,.22)}
+.dc-img{aspect-ratio:3/4;position:relative;overflow:hidden}
+.dc-img img{transition:transform .6s ease}
+.dc:hover .dc-img img{transform:scale(1.06)}
+.dc-lim{position:absolute;top:14px;right:14px;background:var(--beige);color:var(--matte);padding:4px 10px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;z-index:2}
+.dc-stock{position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);padding:8px 12px;border:1px solid rgba(255,255,255,.08);z-index:2}
+.dc-bar{width:80px;height:2px;background:rgba(255,255,255,.1);margin-bottom:5px}
+.dc-fill{height:100%;background:var(--beige);transition:width .3s}
+.dc-stxt{font-size:9px;letter-spacing:.1em;color:var(--grey)}
+.dc-info{padding:18px 18px 22px}
+.dc-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--beige);margin-bottom:10px}
+.dc-btm{display:flex;align-items:center;justify-content:space-between}
+.dc-price{font-size:16px;font-weight:600;color:var(--beige)}
+.dc-add{background:transparent;border:1px solid var(--border);color:var(--grey);padding:8px 14px;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:background .3s,color .3s,border-color .3s;font-family:'DM Sans',sans-serif}
+.dc:hover .dc-add{background:var(--beige);color:var(--matte);border-color:var(--beige)}
+
+/* ANIME */
+.anime{padding:120px 48px;background:linear-gradient(135deg,#0a0512,#0D0D0D 40%,#12081a);position:relative;overflow:hidden}
+.anime-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 50%,rgba(91,45,142,.2) 0%,transparent 60%),radial-gradient(ellipse at 85% 50%,rgba(123,77,184,.12) 0%,transparent 55%)}
+.jp{font-family:serif;font-size:120px;color:rgba(123,77,184,.12);position:absolute;right:40px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;pointer-events:none}
+.anime-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.a-lbl{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--purple-l);margin-bottom:14px}
+.a-title{font-family:'Bebas Neue',cursive;font-size:clamp(56px,8vw,96px);line-height:.9;color:var(--beige);margin-bottom:14px}
+.a-sub{font-family:'Playfair Display',serif;font-size:clamp(18px,2.2vw,26px);font-style:italic;color:var(--purple-l);margin-bottom:22px}
+.a-desc{font-size:14px;line-height:1.85;color:var(--grey);margin-bottom:34px;max-width:400px}
+.anime-products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.apc{position:relative;overflow:hidden;cursor:pointer;border:1px solid rgba(91,45,142,.25);transition:border-color .3s;aspect-ratio:3/4}
+.apc img{position:absolute;inset:0;transition:transform .7s ease}
+.apc:hover img{transform:scale(1.07)}
+.apc:hover{border-color:var(--purple-l)}
+.apc-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.15) 60%,transparent);transition:background .3s}
+.apc-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at center,rgba(123,77,184,.25),transparent 70%);transition:opacity .4s}
+.apc:hover .apc-glow{opacity:1}
+.apc-cnt{position:absolute;bottom:16px;left:16px;right:16px;z-index:2}
+.apc-name{font-size:13px;font-weight:600;color:var(--beige);letter-spacing:.04em}
+.apc-price{font-size:12px;color:var(--purple-l);margin-top:3px}
+
+/* REELS */
+.reels{padding:120px 48px}
+.reels-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rc{aspect-ratio:9/16;position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--border)}
+.rc img{position:absolute;inset:0;transition:transform .6s ease;object-position:top center}
+.rc:hover img{transform:scale(1.06)}
+.rc-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 30%,transparent)}
+.rc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;font-size:14px;color:white;background:rgba(0,0,0,.2);backdrop-filter:blur(4px)}
+.rc:hover .rc-play{opacity:1}
+.rc-cnt{position:absolute;bottom:14px;left:14px;right:14px;z-index:2}
+.rc-user{font-size:10px;color:rgba(245,240,232,.55);margin-bottom:3px}
+.rc-cap{font-size:12px;color:var(--warm);font-weight:500}
+
+/* STORE */
+.store{padding:120px 48px;background:var(--ivory)}
+.store .sec-title{color:var(--matte)}
+.store .sec-tag{color:#888}
+.store-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.store-vis{position:relative;overflow:hidden;aspect-ratio:4/3}
+.store-vis img{transition:transform .8s ease}
+.store-vis:hover img{transform:scale(1.04)}
+.store-badge{position:absolute;bottom:28px;left:28px;background:var(--ivory);padding:18px 22px;z-index:2}
+.sb-brand{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:.15em;color:var(--matte)}
+.sb-addr{font-size:12px;color:#777;margin-top:2px}
+.store-info{display:flex;flex-direction:column;gap:28px}
+.store-info h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--matte)}
+.store-info p{font-size:14px;color:#666;line-height:1.8}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hr{padding:14px;background:var(--beige)}
+.hr-day{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#999;margin-bottom:4px}
+.hr-t{font-size:14px;font-weight:700;color:var(--matte)}
+.map{width:100%;height:130px;border:none;filter:grayscale(100%) contrast(.8)}
+.btn-wa{display:flex;align-items:center;gap:12px;background:#25D366;color:white;padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .3s;font-family:'DM Sans',sans-serif}
+.btn-wa:hover{background:#1ebe5d}
+.btn-dir{display:flex;align-items:center;gap:10px;background:transparent;color:var(--matte);padding:13px 22px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;border:1px solid rgba(0,0,0,.2);cursor:pointer;text-decoration:none;transition:background .3s;font-family:'DM Sans',sans-serif}
+.btn-dir:hover{background:rgba(0,0,0,.05)}
+
+/* TESTI */
+.testi{padding:120px 48px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{background:rgba(255,255,255,.03);border:1px solid var(--border);padding:36px;transition:border-color .3s,background .3s}
+.tc:hover{border-color:rgba(245,240,232,.15);background:rgba(255,255,255,.05)}
+.tc-stars{color:var(--beige);font-size:13px;margin-bottom:18px;letter-spacing:2px}
+.tc-txt{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--silver);line-height:1.75;margin-bottom:22px}
+.tc-auth{display:flex;align-items:center;gap:12px}
+.tc-av{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);overflow:hidden;flex-shrink:0}
+.tc-av img{object-fit:cover}
+.tc-name{font-size:13px;font-weight:600;color:var(--beige)}
+.tc-loc{font-size:11px;color:var(--grey);margin-top:2px}
+
+/* FOOTER */
+footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 40px}
+.ft-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.ft-brand{font-family:'Bebas Neue',cursive;font-size:48px;letter-spacing:.15em;color:var(--beige);margin-bottom:14px}
+.ft-tag{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--grey);margin-bottom:22px}
+.ft-desc{font-size:13px;color:var(--grey);line-height:1.75;margin-bottom:22px;max-width:280px}
+.ft-news{display:flex;max-width:300px}
+.ft-inp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-right:none;padding:12px 14px;color:var(--beige);font-size:13px;outline:none;font-family:'DM Sans',sans-serif}
+.ft-inp::placeholder{color:var(--grey)}
+.ft-inp:focus{border-color:rgba(245,240,232,.25)}
+.ft-sub{background:var(--beige);color:var(--matte);border:none;padding:12px 18px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+.ft-sub:hover{background:var(--ivory)}
+.ft-col h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin-bottom:18px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-links a{font-size:14px;color:var(--grey);text-decoration:none;transition:color .3s,padding-left .3s;display:block}
+.ft-links a:hover{color:var(--beige);padding-left:4px}
+.ft-slogan{text-align:center;padding:48px 0;font-family:'Bebas Neue',cursive;font-size:clamp(28px,6vw,80px);color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.08);letter-spacing:.1em}
+.ft-btm{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:28px}
+.ft-copy{font-size:12px;color:var(--grey)}
+.ft-soc{display:flex;gap:16px}
+.sl{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--grey);text-decoration:none;transition:background .3s,color .3s,border-color .3s;letter-spacing:.05em}
+.sl:hover{background:var(--beige);color:var(--matte);border-color:var(--beige)}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .85s ease,transform .85s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rvl{opacity:0;transform:translateX(-40px);transition:opacity .85s ease,transform .85s ease}
+.rvl.on{opacity:1;transform:translateX(0)}
+
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:200;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .3s,box-shadow .3s;text-decoration:none;color:white}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 30px rgba(37,211,102,.55)}
+
+.cod{display:inline-flex;align-items:center;gap:6px;background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.14);padding:6px 14px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--beige);margin-top:12px}
+
+@keyframes hrev{to{opacity:1}}
+@keyframes sup{to{opacity:1;transform:translateY(0)}}
+@keyframes fi{to{opacity:1}}
+
+@media(max-width:1100px){
+  nav,.nav.sc{padding-left:24px;padding-right:24px}
+  .n-links{display:none}
+  .hero-r{width:240px}
+  .coll-grid{grid-template-columns:1fr 1fr}
+  .coll-grid .cc:last-child{grid-column:span 2;aspect-ratio:16/9}
+  .pg{grid-template-columns:1fr 1fr}
+  .anime-grid{grid-template-columns:1fr}
+  .store-grid{grid-template-columns:1fr}
+  .reels-grid{grid-template-columns:repeat(3,1fr)}
+  .reels-grid .rc:nth-child(n+4){display:none}
+  .tgrid{grid-template-columns:1fr 1fr}
+  .ft-main{grid-template-columns:1fr 1fr}
+  .coll,.anime,.reels,.testi,.banner,.classics,.store{padding-left:24px;padding-right:24px}
+  .drop{padding-left:24px}.drop-track{padding-right:24px}.drop-hd{padding-right:24px}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<div id="loader">
+  <div id="lb">SWAGISTAN</div>
+  <div style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-top:-8px">Swag Ka Naya Pincode</div>
+  <div id="lbar"></div>
+</div>
+
+<div class="ann">✦ FREE SHIPPING ABOVE ₹999 &nbsp;|&nbsp; COD AVAILABLE &nbsp;|&nbsp; NEW DROP: ANIME SS25 COLLECTION ✦</div>
+
+<nav id="nav">
+  <a href="#" class="n-logo">SWAGISTAN</a>
+  <ul class="n-links">
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Anime</a></li>
+    <li><a href="#">Essentials</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <div class="n-icons">
+    <span>⌕</span><span>♡</span>
+    <div class="cart-wrap"><span>⊏</span><div class="cbadge">3</div></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-img" id="heroImg">
+      <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1400&q=85&fit=crop" alt="Hero model streetwear">
+    </div>
+    <div class="hero-dim"></div>
+    <div class="hero-big">SWAG<br>ISTAN</div>
+    <div class="hero-txt">
+      <div class="h-tag">Mumbai's Finest Streetwear Label</div>
+      <div class="h-title">The New Code<br>of <em>Urban Style</em></div>
+      <a href="#collection" class="btn-p">Explore Collection →</a>
+      <div class="cod">✓ COD Available &nbsp;&nbsp;✓ Easy Returns</div>
+    </div>
+    <div class="sc-ind"><div class="sc-line"></div><span>Scroll</span></div>
+  </div>
+  <div class="hero-r">
+    <div class="hc">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80&fit=crop&crop=top" alt="Oversized hoodie promo">
+      <div class="hc-dim"></div>
+      <div class="hc-cnt">
+        <div class="hc-tag">New Arrival</div>
+        <div class="hc-name">Oversized Essentials</div>
+        <div class="hc-cta">Shop Now</div>
+      </div>
+    </div>
+    <div class="hc">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80&fit=crop&crop=top" alt="Anime streetwear drop">
+      <div class="hc-dim"></div>
+      <div class="hc-cnt">
+        <div class="hc-tag">Limited Edition</div>
+        <div class="hc-name">Anime × Street Drop</div>
+        <div class="hc-cta">View Drop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="coll" id="collection">
+  <div class="sec-hd rv">
+    <div class="sec-tag">SS25 Season</div>
+    <div class="sec-title">Explore Our <em>Collection</em></div>
+  </div>
+  <div class="coll-grid">
+    <div class="cc rv">
+      <div class="cc-bar cc-b1"></div>
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80&fit=crop&crop=top" alt="Men's Streetwear Collection">
+      <div class="cc-over"></div>
+      <div class="cc-num">01</div>
+      <div class="cc-cnt">
+        <div class="cc-lbl">The Essentials</div>
+        <div class="cc-name">Men's<br>Streetwear</div>
+        <div class="cc-cta">Shop Now</div>
+      </div>
+    </div>
+    <div class="cc rv" style="transition-delay:.12s">
+      <div class="cc-bar cc-b2"></div>
+      <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=700&q=80&fit=crop" alt="Anime Collection">
+      <div class="cc-over"></div>
+      <div class="cc-num">02</div>
+      <div class="cc-cnt">
+        <div class="cc-lbl">Limited Series</div>
+        <div class="cc-name">Anime<br>Collection</div>
+        <div class="cc-cta">Shop Now</div>
+      </div>
+    </div>
+    <div class="cc rv" style="transition-delay:.24s">
+      <div class="cc-bar cc-b3"></div>
+      <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=700&q=80&fit=crop&crop=top" alt="Oversized Essentials">
+      <div class="cc-over"></div>
+      <div class="cc-num">03</div>
+      <div class="cc-cnt">
+        <div class="cc-lbl">Comfort First</div>
+        <div class="cc-name">Oversized<br>Essentials</div>
+        <div class="cc-cta">Shop Now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSICS -->
+<section class="classics" id="classics">
+  <div class="sec-hd rv">
+    <div class="sec-tag">Shop By Category</div>
+    <div class="sec-title" style="color:var(--matte)">Shop By <em style="color:#555">Classics</em></div>
+  </div>
+  <div class="pg">
+    <div class="pc rv">
+      <div class="pc-img">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&q=80&fit=crop&crop=top" alt="OG Swagistan Hoodie">
+        <div class="pc-ov"><button class="pc-act">Quick View</button></div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-cat">Hoodies</div>
+        <div class="pc-name">OG Swagistan Hoodie</div>
+        <div class="pc-price">₹1,299 <button class="pc-w">♡</button></div>
+      </div>
+    </div>
+    <div class="pc rv" style="transition-delay:.1s">
+      <div class="pc-img">
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=500&q=80&fit=crop&crop=top" alt="Matte Crew Sweatshirt">
+        <div class="pc-ov"><button class="pc-act">Quick View</button></div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-cat">Sweatshirts</div>
+        <div class="pc-name">Matte Crew Sweatshirt</div>
+        <div class="pc-price">₹999 <button class="pc-w">♡</button></div>
+      </div>
+    </div>
+    <div class="pc rv" style="transition-delay:.2s">
+      <div class="pc-img">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b7753?w=500&q=80&fit=crop&crop=top" alt="Urban Cargo Pants">
+        <div class="pc-ov"><button class="pc-act">Quick View</button></div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-cat">Cargos</div>
+        <div class="pc-name">Urban Cargo Pants</div>
+        <div class="pc-price">₹1,499 <button class="pc-w">♡</button></div>
+      </div>
+    </div>
+    <div class="pc rv" style="transition-delay:.3s">
+      <div class="pc-img">
+        <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=500&q=80&fit=crop&crop=top" alt="Box-Fit Statement Tee">
+        <div class="pc-ov"><button class="pc-act">Quick View</button></div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-cat">Oversized Tees</div>
+        <div class="pc-name">Box-Fit Statement Tee</div>
+        <div class="pc-price">₹699 <button class="pc-w">♡</button></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px"><a href="#" class="btn-p" style="color:var(--matte)">View All Products →</a></div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="banner-img">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=85&fit=crop" alt="Sustainable streetwear">
+  </div>
+  <div class="banner-dim"></div>
+  <div class="banner-txt">
+    <div class="b-lbl rv">Our Philosophy</div>
+    <div class="b-title rv" style="transition-delay:.1s">Sustainable Streetwear<br><em>For All of Us</em></div>
+    <div class="b-line rv" style="transition-delay:.2s"></div>
+    <p class="rv" style="font-size:15px;color:rgba(245,240,232,.65);max-width:520px;margin:0 auto 36px;line-height:1.85;transition-delay:.3s">Every piece we create is made with conscious intent — ethically sourced, responsibly made, built to last beyond trends and seasons.</p>
+    <a href="#" class="btn-s rv" style="transition-delay:.4s">Our Mission →</a>
+  </div>
+</section>
+
+<!-- DROP OF THE WEEK -->
+<section class="drop">
+  <div class="drop-hd">
+    <div>
+      <div class="sec-tag rv">Limited Releases</div>
+      <div class="sec-title rv">Drop of the <em>Week</em></div>
+    </div>
+    <div class="drop-hint rv">Scroll to explore</div>
+  </div>
+  <div class="drop-track">
+    <div class="dc">
+      <div class="dc-img">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&fit=crop&crop=top" alt="Archive Black Hoodie">
+        <div class="dc-lim">Limited</div>
+        <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:20%"></div></div><div class="dc-stxt" id="s1">Only 8 left</div></div>
+      </div>
+      <div class="dc-info">
+        <div class="dc-name">Archive Black Hoodie</div>
+        <div class="dc-btm"><div class="dc-price">₹1,799</div><button class="dc-add">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-img">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80&fit=crop&crop=top" alt="Cosmic Purple Sweatshirt">
+        <div class="dc-lim" style="background:var(--purple-l);color:white">Last Few</div>
+        <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:10%;background:var(--purple-l)"></div></div><div class="dc-stxt" id="s2">Only 4 left</div></div>
+      </div>
+      <div class="dc-info">
+        <div class="dc-name">Cosmic Purple Sweatshirt</div>
+        <div class="dc-btm"><div class="dc-price">₹1,299</div><button class="dc-add">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-img">
+        <img src="https://images.unsplash.com/photo-1600717535275-0b18ede2f7fc?w=400&q=80&fit=crop&crop=top" alt="Tactical Cargo Pants">
+        <div class="dc-lim">New Drop</div>
+        <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:55%"></div></div><div class="dc-stxt" id="s3">20 left</div></div>
+      </div>
+      <div class="dc-info">
+        <div class="dc-name">Tactical Cargo Pants</div>
+        <div class="dc-btm"><div class="dc-price">₹1,999</div><button class="dc-add">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-img">
+        <img src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=400&q=80&fit=crop&crop=top" alt="Oversized Graphic Tee">
+        <div class="dc-lim" style="background:#c0392b;color:white">🔥 Hot</div>
+        <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:8%;background:#e44"></div></div><div class="dc-stxt" id="s4">Only 3 left!</div></div>
+      </div>
+      <div class="dc-info">
+        <div class="dc-name">Naruto Oversized Tee</div>
+        <div class="dc-btm"><div class="dc-price">₹899</div><button class="dc-add">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-img">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80&fit=crop&crop=top" alt="Monochrome Co-ord Set">
+        <div class="dc-lim">Combo Deal</div>
+        <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:40%"></div></div><div class="dc-stxt" id="s5">12 left</div></div>
+      </div>
+      <div class="dc-info">
+        <div class="dc-name">Monochrome Co-ord Set</div>
+        <div class="dc-btm"><div class="dc-price">₹2,299</div><button class="dc-add">Add to Cart</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIME -->
+<section class="anime">
+  <div class="anime-glow"></div>
+  <div class="jp">スワギスタン</div>
+  <div class="anime-grid">
+    <div class="rvl">
+      <div class="a-lbl">Limited Series — SS25</div>
+      <div class="a-title">ANIME<br>× STREET</div>
+      <div class="a-sub">Where Culture Collides</div>
+      <p class="a-desc">Fusing the raw energy of Japanese anime with the boldness of Mumbai street culture. Each piece is a statement — loud, proud, and unapologetically you.</p>
+      <a href="#" class="btn-s" style="border-color:rgba(91,45,142,.5);color:var(--purple-l)">View Anime Collection →</a>
+    </div>
+    <div class="anime-products rv">
+      <div class="apc">
+        <img src="https://images.unsplash.com/photo-1618354691792-d1d42acfd860?w=400&q=80&fit=crop&crop=top" alt="Dragon Oversized Hoodie">
+        <div class="apc-dim"></div><div class="apc-glow"></div>
+        <div class="apc-cnt"><div class="apc-name">Dragon Oversized Hoodie</div><div class="apc-price">₹1,499</div></div>
+      </div>
+      <div class="apc">
+        <img src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=400&q=80&fit=crop&crop=top" alt="Oni Mask Sweatshirt">
+        <div class="apc-dim"></div><div class="apc-glow"></div>
+        <div class="apc-cnt"><div class="apc-name">Oni Mask Sweatshirt</div><div class="apc-price">₹1,299</div></div>
+      </div>
+      <div class="apc">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80&fit=crop&crop=top" alt="Sakura Oversized Tee">
+        <div class="apc-dim"></div><div class="apc-glow"></div>
+        <div class="apc-cnt"><div class="apc-name">Sakura Oversized Tee</div><div class="apc-price">₹799</div></div>
+      </div>
+      <div class="apc">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80&fit=crop&crop=top" alt="Katana Cargo Pants">
+        <div class="apc-dim"></div><div class="apc-glow"></div>
+        <div class="apc-cnt"><div class="apc-name">Katana Cargo Pants</div><div class="apc-price">₹1,799</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section class="reels">
+  <div class="sec-hd rv">
+    <div class="sec-tag">Community Vibes</div>
+    <div class="sec-title">Street <em>Gallery</em></div>
+  </div>
+  <div class="reels-grid">
+    <div class="rc rv">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80&fit=crop&crop=top" alt="Street reel 1">
+      <div class="rc-dim"></div><div class="rc-play">▶</div>
+      <div class="rc-cnt"><div class="rc-user">@rahul.swag</div><div class="rc-cap">Hoodie fit check 🔥</div></div>
+    </div>
+    <div class="rc rv" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=300&q=80&fit=crop&crop=top" alt="Street reel 2">
+      <div class="rc-dim"></div><div class="rc-play">▶</div>
+      <div class="rc-cnt"><div class="rc-user">@anime.fits</div><div class="rc-cap">New collection drop 💜</div></div>
+    </div>
+    <div class="rc rv" style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300&q=80&fit=crop&crop=top" alt="Street reel 3">
+      <div class="rc-dim"></div><div class="rc-play">▶</div>
+      <div class="rc-cnt"><div class="rc-user">@mumbai.street</div><div class="rc-cap">Cargo fit on point ✨</div></div>
+    </div>
+    <div class="rc rv" style="transition-delay:.3s">
+      <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=300&q=80&fit=crop&crop=top" alt="Street reel 4">
+      <div class="rc-dim"></div><div class="rc-play">▶</div>
+      <div class="rc-cnt"><div class="rc-user">@swagistan.official</div><div class="rc-cap">New drop alert 🚀</div></div>
+    </div>
+    <div class="rc rv" style="transition-delay:.4s">
+      <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=300&q=80&fit=crop&crop=top" alt="Street reel 5">
+      <div class="rc-dim"></div><div class="rc-play">▶</div>
+      <div class="rc-cnt"><div class="rc-user">@priya.fits</div><div class="rc-cap">Oversized goddess 👑</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <a href="#" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:4px;transition:color .3s" onmouseover="this.style.color='var(--beige)'" onmouseout="this.style.color='var(--grey)'">Tag @swagistan to get featured →</a>
+  </div>
+</section>
+
+<!-- STORE -->
+<section class="store">
+  <div class="sec-hd rv">
+    <div class="sec-tag">Our Physical Space</div>
+    <div class="sec-title" style="color:var(--matte)">Visit <em style="color:#555">Swagistan</em></div>
+  </div>
+  <div class="store-grid">
+    <div class="store-vis rvl">
+      <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=80&fit=crop" alt="Swagistan store interior">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 60%)"></div>
+      <div class="store-badge">
+        <div class="sb-brand">SWAGISTAN</div>
+        <div class="sb-addr">Mira Road East, Mumbai</div>
+      </div>
+    </div>
+    <div class="store-info rv">
+      <div>
+        <h3>Find Us in Mumbai</h3>
+        <p>Shop No. 12, Ground Floor<br>Shanti Plaza, Mira Road East<br>Thane, Maharashtra 401107</p>
+      </div>
+      <div class="hours">
+        <div class="hr"><div class="hr-day">Mon — Fri</div><div class="hr-t">11 AM — 9 PM</div></div>
+        <div class="hr"><div class="hr-day">Sat — Sun</div><div class="hr-t">10 AM — 10 PM</div></div>
+      </div>
+      <iframe class="map" src="https://maps.google.com/maps?q=Mira+Road+East,+Thane,+Maharashtra&z=14&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      <a href="https://wa.me/919999999999" class="btn-wa">💬 &nbsp;Chat on WhatsApp</a>
+      <a href="#" class="btn-dir">📍 Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="sec-hd rv">
+    <div class="sec-tag">Customer Love</div>
+    <div class="sec-title">What They're <em>Saying</em></div>
+  </div>
+  <div class="tgrid">
+    <div class="tc rv">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"The quality is insane for the price. My hoodie from Swagistan gets more compliments than anything else in my wardrobe. Pure fire."</div>
+      <div class="tc-auth">
+        <div class="tc-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&q=80&fit=crop&crop=face" alt="Arjun"></div>
+        <div><div class="tc-name">Arjun Rawat</div><div class="tc-loc">Delhi, India</div></div>
+      </div>
+    </div>
+    <div class="tc rv" style="transition-delay:.12s">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"I ordered the anime sweatshirt and it's literally my personality now. Fast delivery, premium packaging. Swagistan is the real deal."</div>
+      <div class="tc-auth">
+        <div class="tc-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&q=80&fit=crop&crop=face" alt="Priya"></div>
+        <div><div class="tc-name">Priya Shah</div><div class="tc-loc">Mumbai, India</div></div>
+      </div>
+    </div>
+    <div class="tc rv" style="transition-delay:.24s">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-txt">"The cargo pants fit differently. Oversized but structured. Premium fabric, holds up perfectly after multiple washes. Love this brand."</div>
+      <div class="tc-auth">
+        <div class="tc-av"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&q=80&fit=crop&crop=face" alt="Mihir"></div>
+        <div><div class="tc-name">Mihir Kapoor</div><div class="tc-loc">Pune, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-main">
+    <div>
+      <div class="ft-brand">SWAGISTAN</div>
+      <div class="ft-tag">"Swag Ka Naya Pincode!"</div>
+      <div class="ft-desc">Mumbai's premier luxury streetwear brand. Where editorial fashion meets raw urban culture.</div>
+      <div class="ft-news">
+        <input type="email" placeholder="Your email address" class="ft-inp">
+        <button class="ft-sub">Join</button>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Shop</h4>
+      <ul class="ft-links">
+        <li><a href="#">New Arrivals</a></li><li><a href="#">Hoodies</a></li>
+        <li><a href="#">Sweatshirts</a></li><li><a href="#">Cargo Pants</a></li>
+        <li><a href="#">Anime Collection</a></li><li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Info</h4>
+      <ul class="ft-links">
+        <li><a href="#">About Us</a></li><li><a href="#">Store Locator</a></li>
+        <li><a href="#">Sustainability</a></li><li><a href="#">Size Guide</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Help</h4>
+      <ul class="ft-links">
+        <li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li>
+        <li><a href="#">COD Policy</a></li><li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-slogan">SWAG KA NAYA PINCODE</div>
+  <div class="ft-btm">
+    <div class="ft-copy">© 2025 SWAGISTAN. All rights reserved. Made with ❤️ in Mumbai.</div>
+    <div class="ft-soc">
+      <a href="#" class="sl">IG</a><a href="#" class="sl">YT</a>
+      <a href="#" class="sl">WA</a><a href="#" class="sl">PT</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float">💬</a>
+
+<script>
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),2300);
+
+const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.pc,.cc,.dc,.apc,.rc,.hc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='6px';cur.style.height='6px';cr.style.width='58px';cr.style.height='58px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';cr.style.width='40px';cr.style.height='40px'});
+});
+
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+setTimeout(()=>document.getElementById('heroImg').classList.add('loaded'),200);
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvl').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.pc-w').forEach(btn=>{btn.addEventListener('click',function(){this.classList.toggle('on');this.textContent=this.classList.contains('on')?'♥':'♡'})});
+document.querySelectorAll('.dc-add').forEach(btn=>{btn.addEventListener('click',function(){const t=this.textContent;this.textContent='Added ✓';this.style.cssText='background:var(--beige);color:var(--matte);border-color:var(--beige)';setTimeout(()=>{this.textContent=t;this.style.cssText=''},2000)})});
+
+const stocks=[{id:'s1',n:8},{id:'s2',n:4},{id:'s3',n:20},{id:'s4',n:3},{id:'s5',n:12}];
+stocks.forEach(s=>{
+  const el=document.getElementById(s.id);
+  const tick=()=>{if(Math.random()<.25&&s.n>1){s.n--;el.textContent=(s.n<=5?'Only ':'')+s.n+' left'+(s.n<=3?'!':'')}setTimeout(tick,7000+Math.random()*12000)};
+  setTimeout(tick,4000+Math.random()*8000);
+});
+</script>
+</body>
+</html>
