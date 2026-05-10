@@ -41,6 +41,7 @@ nav.sc{top:0;background:rgba(13,13,13,.96);backdrop-filter:blur(20px);padding:16
 .cart-wrap{position:relative;cursor:pointer}
 .cbadge{position:absolute;top:-8px;right:-8px;background:var(--beige);color:var(--matte);border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
 
+/* ===================== HERO ===================== */
 .hero{height:100vh;display:flex;position:relative;overflow:hidden}
 .hero-l{flex:1.2;position:relative;overflow:hidden}
 .hero-img{position:absolute;inset:0;transition:transform 8s ease}
@@ -53,7 +54,7 @@ nav.sc{top:0;background:rgba(13,13,13,.96);backdrop-filter:blur(20px);padding:16
 .h-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,48px);font-weight:900;line-height:1.1;color:var(--beige);margin-bottom:28px}
 .h-title em{font-style:italic;color:var(--silver)}
 .hero-r{width:360px;display:flex;flex-direction:column;gap:4px;padding-top:90px;animation:fi 1s ease forwards 2.6s;opacity:0}
-.hc{flex:1;position:relative;overflow:hidden;cursor:pointer}
+.hc{flex:1;position:relative;overflow:hidden;cursor:pointer;min-height:200px}
 .hc img{position:absolute;inset:0;transition:transform .7s ease}
 .hc:hover img{transform:scale(1.07)}
 .hc-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 60%)}
@@ -265,10 +266,95 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
 @keyframes sup{to{opacity:1;transform:translateY(0)}}
 @keyframes fi{to{opacity:1}}
 
-@media(max-width:1100px){
-  nav,.nav.sc{padding-left:24px;padding-right:24px}
+/* ============================================
+   MOBILE RESPONSIVE — complete rewrite
+   ============================================ */
+@media(max-width:768px){
+  /* hide custom cursor on touch */
+  #cur,#cur-r{display:none}
+
+  /* Nav */
+  nav{padding:0 20px;top:0;background:rgba(13,13,13,.95);backdrop-filter:blur(20px)}
+  nav.sc{padding:14px 20px}
   .n-links{display:none}
-  .hero-r{width:240px}
+  .n-icons{gap:14px}
+
+  /* Hero — FULL single column stack */
+  .hero{height:auto;flex-direction:column;min-height:100svh}
+  .hero-l{flex:none;width:100%;height:65svh;position:relative}
+  .hero-img{position:absolute;inset:0}
+  .hero-dim{background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.7) 100%)}
+  .hero-big{font-size:clamp(60px,20vw,120px);left:-4px}
+  .hero-txt{left:20px;bottom:28px}
+  .h-title{font-size:clamp(24px,7vw,36px)}
+  .btn-p{padding:12px 24px;font-size:10px}
+  .sc-ind{display:none}
+
+  /* Hero right panel — horizontal strip below */
+  .hero-r{width:100%;flex-direction:row;padding-top:0;gap:4px;height:220px;animation:fi 1s ease forwards 2.6s;opacity:0}
+  .hc{flex:1;min-height:unset}
+  .hc-name{font-size:14px}
+
+  /* Sections */
+  .coll,.anime,.reels,.testi,.banner,.drop{padding-left:16px;padding-right:16px;padding-top:72px;padding-bottom:72px}
+  .classics,.store{padding:72px 16px}
+  .drop{padding-left:16px}
+  .drop-track{padding-right:16px}
+  .drop-hd{padding-right:16px;flex-direction:column;align-items:flex-start;gap:8px}
+
+  /* Collection grid */
+  .coll-grid{grid-template-columns:1fr}
+  .cc{aspect-ratio:4/3}
+
+  /* Classics grid */
+  .pg{grid-template-columns:1fr 1fr;gap:12px}
+  .pc-name{font-size:13px}
+  .pc-info{padding:12px 12px 14px}
+
+  /* Drop cards */
+  .dc{flex:0 0 230px}
+
+  /* Anime section */
+  .anime-grid{grid-template-columns:1fr;gap:32px}
+  .jp{font-size:60px;right:10px}
+  .anime-products{grid-template-columns:1fr 1fr}
+
+  /* Reels */
+  .reels-grid{grid-template-columns:repeat(2,1fr)}
+  .reels-grid .rc:nth-child(n+5){display:none}
+
+  /* Store */
+  .store-grid{grid-template-columns:1fr;gap:28px}
+
+  /* Testimonials */
+  .tgrid{grid-template-columns:1fr;gap:16px}
+
+  /* Banner */
+  .banner{padding:100px 20px}
+
+  /* Footer */
+  footer{padding:60px 20px 32px}
+  .ft-main{grid-template-columns:1fr 1fr;gap:32px}
+  .ft-brand{font-size:36px}
+  .ft-btm{flex-direction:column;gap:16px;text-align:center}
+  .ft-slogan{font-size:clamp(20px,8vw,40px)}
+
+  .wa-float{bottom:20px;right:20px;width:46px;height:46px;font-size:18px}
+}
+
+@media(max-width:480px){
+  .pg{grid-template-columns:1fr 1fr;gap:8px}
+  .pc-act{display:none}
+  .ft-main{grid-template-columns:1fr}
+  .reels-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-r{height:180px}
+}
+
+/* Tablet */
+@media(min-width:769px) and (max-width:1100px){
+  nav,nav.sc{padding-left:24px;padding-right:24px}
+  .n-links{display:none}
+  .hero-r{width:260px}
   .coll-grid{grid-template-columns:1fr 1fr}
   .coll-grid .cc:last-child{grid-column:span 2;aspect-ratio:16/9}
   .pg{grid-template-columns:1fr 1fr}
@@ -314,7 +400,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
 <section class="hero">
   <div class="hero-l">
     <div class="hero-img" id="heroImg">
-      <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1400&q=85&fit=crop" alt="Hero model streetwear">
+      <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1400&q=85&fit=crop" alt="Hero model streetwear" loading="eager">
     </div>
     <div class="hero-dim"></div>
     <div class="hero-big">SWAG<br>ISTAN</div>
@@ -328,7 +414,8 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
   </div>
   <div class="hero-r">
     <div class="hc">
-      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80&fit=crop&crop=top" alt="Oversized hoodie promo">
+      <!-- Oversized hoodie on hanger — clean product shot -->
+      <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80&fit=crop&crop=top" alt="Oversized Essentials hoodie">
       <div class="hc-dim"></div>
       <div class="hc-cnt">
         <div class="hc-tag">New Arrival</div>
@@ -337,7 +424,8 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
       </div>
     </div>
     <div class="hc">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80&fit=crop&crop=top" alt="Anime streetwear drop">
+      <!-- Fashion / editorial shot for anime drop -->
+      <img src="https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?w=600&q=80&fit=crop&crop=top" alt="Anime Street Drop">
       <div class="hc-dim"></div>
       <div class="hc-cnt">
         <div class="hc-tag">Limited Edition</div>
@@ -368,7 +456,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
     </div>
     <div class="cc rv" style="transition-delay:.12s">
       <div class="cc-bar cc-b2"></div>
-      <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=700&q=80&fit=crop" alt="Anime Collection">
+      <img src="https://images.unsplash.com/photo-1618354691792-d1d42acfd860?w=700&q=80&fit=crop" alt="Anime Collection">
       <div class="cc-over"></div>
       <div class="cc-num">02</div>
       <div class="cc-cnt">
@@ -398,9 +486,10 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
     <div class="sec-title" style="color:var(--matte)">Shop By <em style="color:#555">Classics</em></div>
   </div>
   <div class="pg">
+    <!-- OG Hoodie — black hoodie worn by model -->
     <div class="pc rv">
       <div class="pc-img">
-        <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&q=80&fit=crop&crop=top" alt="OG Swagistan Hoodie">
+        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&q=80&fit=crop&crop=top" alt="OG Swagistan Hoodie">
         <div class="pc-ov"><button class="pc-act">Quick View</button></div>
       </div>
       <div class="pc-info">
@@ -409,9 +498,10 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
         <div class="pc-price">₹1,299 <button class="pc-w">♡</button></div>
       </div>
     </div>
+    <!-- Matte Crew — sweatshirt product shot -->
     <div class="pc rv" style="transition-delay:.1s">
       <div class="pc-img">
-        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=500&q=80&fit=crop&crop=top" alt="Matte Crew Sweatshirt">
+        <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&q=80&fit=crop&crop=top" alt="Matte Crew Sweatshirt">
         <div class="pc-ov"><button class="pc-act">Quick View</button></div>
       </div>
       <div class="pc-info">
@@ -420,9 +510,10 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
         <div class="pc-price">₹999 <button class="pc-w">♡</button></div>
       </div>
     </div>
+    <!-- Urban Cargo Pants -->
     <div class="pc rv" style="transition-delay:.2s">
       <div class="pc-img">
-        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b7753?w=500&q=80&fit=crop&crop=top" alt="Urban Cargo Pants">
+        <img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=500&q=80&fit=crop&crop=top" alt="Urban Cargo Pants">
         <div class="pc-ov"><button class="pc-act">Quick View</button></div>
       </div>
       <div class="pc-info">
@@ -431,6 +522,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
         <div class="pc-price">₹1,499 <button class="pc-w">♡</button></div>
       </div>
     </div>
+    <!-- Box-Fit Tee — white oversized tee -->
     <div class="pc rv" style="transition-delay:.3s">
       <div class="pc-img">
         <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=500&q=80&fit=crop&crop=top" alt="Box-Fit Statement Tee">
@@ -473,7 +565,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
   <div class="drop-track">
     <div class="dc">
       <div class="dc-img">
-        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80&fit=crop&crop=top" alt="Archive Black Hoodie">
+        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&q=80&fit=crop&crop=top" alt="Archive Black Hoodie">
         <div class="dc-lim">Limited</div>
         <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:20%"></div></div><div class="dc-stxt" id="s1">Only 8 left</div></div>
       </div>
@@ -495,7 +587,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
     </div>
     <div class="dc">
       <div class="dc-img">
-        <img src="https://images.unsplash.com/photo-1600717535275-0b18ede2f7fc?w=400&q=80&fit=crop&crop=top" alt="Tactical Cargo Pants">
+        <img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=400&q=80&fit=crop&crop=top" alt="Tactical Cargo Pants">
         <div class="dc-lim">New Drop</div>
         <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:55%"></div></div><div class="dc-stxt" id="s3">20 left</div></div>
       </div>
@@ -506,7 +598,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
     </div>
     <div class="dc">
       <div class="dc-img">
-        <img src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=400&q=80&fit=crop&crop=top" alt="Oversized Graphic Tee">
+        <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400&q=80&fit=crop&crop=top" alt="Naruto Oversized Tee">
         <div class="dc-lim" style="background:#c0392b;color:white">🔥 Hot</div>
         <div class="dc-stock"><div class="dc-bar"><div class="dc-fill" style="width:8%;background:#e44"></div></div><div class="dc-stxt" id="s4">Only 3 left!</div></div>
       </div>
@@ -548,7 +640,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
         <div class="apc-cnt"><div class="apc-name">Dragon Oversized Hoodie</div><div class="apc-price">₹1,499</div></div>
       </div>
       <div class="apc">
-        <img src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=400&q=80&fit=crop&crop=top" alt="Oni Mask Sweatshirt">
+        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80&fit=crop&crop=top" alt="Oni Mask Sweatshirt">
         <div class="apc-dim"></div><div class="apc-glow"></div>
         <div class="apc-cnt"><div class="apc-name">Oni Mask Sweatshirt</div><div class="apc-price">₹1,299</div></div>
       </div>
@@ -584,7 +676,7 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
       <div class="rc-cnt"><div class="rc-user">@anime.fits</div><div class="rc-cap">New collection drop 💜</div></div>
     </div>
     <div class="rc rv" style="transition-delay:.2s">
-      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300&q=80&fit=crop&crop=top" alt="Street reel 3">
+      <img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=300&q=80&fit=crop&crop=top" alt="Street reel 3">
       <div class="rc-dim"></div><div class="rc-play">▶</div>
       <div class="rc-cnt"><div class="rc-user">@mumbai.street</div><div class="rc-cap">Cargo fit on point ✨</div></div>
     </div>
@@ -721,14 +813,17 @@ footer{background:#080808;border-top:1px solid var(--border);padding:80px 48px 4
 <script>
 setTimeout(()=>document.getElementById('loader').classList.add('gone'),2300);
 
-const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-(function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
-document.querySelectorAll('a,button,.pc,.cc,.dc,.apc,.rc,.hc').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.width='6px';cur.style.height='6px';cr.style.width='58px';cr.style.height='58px'});
-  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';cr.style.width='40px';cr.style.height='40px'});
-});
+// Only run cursor on non-touch devices
+if(window.matchMedia('(pointer:fine)').matches){
+  const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,.pc,.cc,.dc,.apc,.rc,.hc').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='6px';cur.style.height='6px';cr.style.width='58px';cr.style.height='58px'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';cr.style.width='40px';cr.style.height='40px'});
+  });
+}
 
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
 setTimeout(()=>document.getElementById('heroImg').classList.add('loaded'),200);
@@ -742,6 +837,7 @@ document.querySelectorAll('.dc-add').forEach(btn=>{btn.addEventListener('click',
 const stocks=[{id:'s1',n:8},{id:'s2',n:4},{id:'s3',n:20},{id:'s4',n:3},{id:'s5',n:12}];
 stocks.forEach(s=>{
   const el=document.getElementById(s.id);
+  if(!el)return;
   const tick=()=>{if(Math.random()<.25&&s.n>1){s.n--;el.textContent=(s.n<=5?'Only ':'')+s.n+' left'+(s.n<=3?'!':'')}setTimeout(tick,7000+Math.random()*12000)};
   setTimeout(tick,4000+Math.random()*8000);
 });
